@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "siteId": "website-x",
+    "siteName": "Website X - Source",
+    "lastPublished": "2026-04-09T10:00:00Z",
+    "contentVersion": 1
+  },
+  "content": {
+    "logo": {
+      "id": "logo_main",
+      "type": "image",
+      "url": "../website-x/images/logo.svg",
+      "alt": "Website X Logo",
+      "version": 1,
+      "lastUpdated": "2026-04-09T10:00:00Z",
+      "hash": "a1b2c3d4"
+    },
+    "heading": {
+      "id": "home_heading",
+      "type": "text",
+      "text": "Welcome to Website X",
+      "version": 1,
+      "lastUpdated": "2026-04-09T10:00:00Z",
+      "hash": "e5f6g7h8"
+    },
+    "subheading": {
+      "id": "home_subheading",
+      "type": "text",
+      "text": "The source of truth for all your content",
+      "version": 1,
+      "lastUpdated": "2026-04-09T10:00:00Z",
+      "hash": "i9j0k1l2"
+    },
+    "hero_image": {
+      "id": "hero_img",
+      "type": "image",
+      "url": "../website-x/images/hero.svg",
+      "alt": "Hero illustration",
+      "version": 1,
+      "lastUpdated": "2026-04-09T10:00:00Z",
+      "hash": "m3n4o5p6"
+    },
+    "paragraph": {
+      "id": "home_paragraph",
+      "type": "text",
+      "text": "This website serves as the central content hub. Any updates made here will automatically propagate to all connected dependent websites through our sync engine.",
+      "version": 1,
+      "lastUpdated": "2026-04-09T10:00:00Z",
+      "hash": "q7r8s9t0"
+    },
+    "cta_text": {
+      "id": "cta_button_text",
+      "type": "text",
+      "text": "Get Started",
+      "version": 1,
+      "lastUpdated": "2026-04-09T10:00:00Z",
+      "hash": "u1v2w3x4"
+    },
+    "footer_text": {
+      "id": "footer_copy",
+      "type": "text",
+      "text": "© 2026 Website X. All rights reserved.",
+      "version": 1,
+      "lastUpdated": "2026-04-09T10:00:00Z",
+      "hash": "y5z6a7b8"
+    }
+  }
+}

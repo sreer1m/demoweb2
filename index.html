@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Y — Synced Target</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #f59e0b; --primary-dark: #d97706; --bg: #fffbeb;
+      --surface: #ffffff; --text: #1e293b; --text-muted: #64748b;
+      --border: #e2e8f0; --radius: 12px; --accent: #10b981;
+    }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* NAV */
+    nav { background: var(--surface); border-bottom: 1px solid var(--border); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+    nav img, nav svg { height: 40px; width: auto; }
+    .nav-right { display: flex; align-items: center; gap: 1rem; }
+    .badge { font-size: 0.7rem; background: var(--accent); color: white; padding: 0.2rem 0.6rem; border-radius: 20px; font-weight: 600; }
+    .btn-sync { background: var(--primary); color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: background 0.2s; }
+    .btn-sync:hover { background: var(--primary-dark); }
+
+    /* HERO */
+    .hero { max-width: 900px; margin: 3rem auto; padding: 0 2rem; text-align: center; }
+    .hero h1 { font-size: 2.8rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .hero p.sub { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 2rem; }
+    .hero-img { width: 100%; max-width: 700px; border-radius: var(--radius); margin: 2rem auto; }
+    .hero p.body { font-size: 1.05rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 2rem; }
+    .btn-cta { display: inline-block; background: var(--primary); color: white; padding: 0.75rem 2rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 1rem; }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 4rem; }
+
+    /* SYNC STATUS BAR */
+    .sync-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.5rem; max-width: 900px; margin: 1.5rem auto; display: flex; align-items: center; justify-content: space-between; font-size: 0.85rem; }
+    .sync-bar .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; margin-right: 0.5rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    #sync-status { color: var(--text-muted); }
+
+    /* SYNC LOG */
+    .sync-log-toggle { text-align: center; margin: 1rem auto; }
+    .sync-log-toggle button { background: none; border: 1px solid var(--border); padding: 0.4rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.8rem; color: var(--text-muted); }
+    .sync-log { display: none; max-width: 900px; margin: 0 auto 2rem; background: #1e293b; color: #e2e8f0; border-radius: var(--radius); padding: 1rem; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.78rem; max-height: 300px; overflow-y: auto; line-height: 1.8; }
+    .sync-log.visible { display: block; }
+    .sync-log .log-entry { border-bottom: 1px solid #334155; padding: 0.2rem 0; }
+    .sync-log .updated { color: #34d399; }
+    .sync-log .unchanged { color: #94a3b8; }
+    .sync-log .missing { color: #fbbf24; }
+    .sync-log .error { color: #f87171; }
+    .sync-log .info { color: #60a5fa; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <!-- data-sync-id attributes enable the sync engine to target these elements -->
+    <img data-sync-id="logo_main" src="" alt="Logo" style="height:40px">
+    <div class="nav-right">
+      <span class="badge">SYNCED</span>
+      <button class="btn-sync" onclick="window.ContentSync && window.ContentSync.sync()">Sync Now</button>
+    </div>
+  </nav>
+
+  <!-- SYNC STATUS -->
+  <div class="sync-bar">
+    <div><span class="dot"></span> Content synced from Website X</div>
+    <div id="sync-status">Waiting for sync...</div>
+  </div>
+
+  <!-- HERO — all syncable elements have data-sync-id -->
+  <section class="hero">
+    <h1 data-sync-id="home_heading">Loading...</h1>
+    <p class="sub" data-sync-id="home_subheading">Loading...</p>
+    <img class="hero-img" data-sync-id="hero_img" src="" alt="Hero">
+    <p class="body" data-sync-id="home_paragraph">Loading...</p>
+    <a class="btn-cta" data-sync-id="cta_button_text" href="#">...</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p data-sync-id="footer_copy">Loading...</p>
+  </footer>
+
+  <!-- SYNC LOG VIEWER -->
+  <div class="sync-log-toggle">
+    <button onclick="document.getElementById('syncLog').classList.toggle('visible')">Toggle Sync Log</button>
+  </div>
+  <div class="sync-log" id="syncLog"></div>
+
+  <!-- SYNC ENGINE -->
+  <script src="sync.js"></script>
+
+  <!-- Log interceptor: capture sync events to the visual log -->
+  <script>
+    window.addEventListener('content-synced', (e) => {
+      const logEl = document.getElementById('syncLog');
+      const { results, timestamp } = e.detail;
+      const time = new Date(timestamp).toLocaleTimeString();
+
+      let html = `<div class="log-entry info">── Sync at ${time} ──</div>`;
+      results.forEach(r => {
+        const cls = r.status;
+        const icon = r.status === 'updated' ? '✓' : r.status === 'unchanged' ? '·' : '⚠';
+        html += `<div class="log-entry ${cls}">${icon} ${r.id} — ${r.status}${r.version ? ' (v' + r.version + ')' : ''}</div>`;
+      });
+      logEl.innerHTML = html + logEl.innerHTML;
+    });
+  </script>
+</body>
+</html>
